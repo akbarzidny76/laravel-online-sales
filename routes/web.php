@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductCatalogController;
+use App\Http\Controllers\CartController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -40,3 +41,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
     Route::resource('products', AdminProductController::class)->except('show');
 });
+
+Route::middleware(['auth','role:customer'])->group(function () { 
+    Route::get('/keranjang', [CartController::class, 'index'])->name('cart.index'); 
+    Route::post('/keranjang/{product}', [CartController::class, 'store'])->name('cart.store'); 
+    Route::patch('/keranjang/{product}', [CartController::class, 'update'])->name('cart.update'); 
+    Route::delete('/keranjang/{product}', [CartController::class, 'destroy'])->name('cart.destroy'); 
+}); 
